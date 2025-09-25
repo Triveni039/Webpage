@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Fruit Cart</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f8f9fa;
+        }
+
+        header {
+            height: 10vh;
+            background-color: rgb(124, 124, 227);
+            color: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2em;
+            font-weight: bold;
+        }
+
+        main {
+            padding: 20px;
+        }
+
+        .grid-container {
+            margin-top: 2vh;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            background-color: lightblue;
+        }
+
+        .fruit-card {
+            border: 1px solid #ccc;
+            border-radius: 12px;
+            padding: 10px;
+            text-align: center;
+            box-shadow: 2px 2px 8px rgba(0,0,0,0.1);
+            background: white;
+        }
+
+        .fruit-card img {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        #result, #total {
+            font-size: 18px;
+            padding: 10px;
+            margin: 10px;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            margin: 10px 5px;
+            transition: 0.3s ease;
+            box-shadow: 2px 4px 6px rgba(0,0,0,0.2);
+        }
+
+        .btn:active {
+            transform: scale(0.95);
+        }
+
+        .btn-add {
+            background: linear-gradient(45deg, #28a745, #218838);
+            color: white;
+        }
+        .btn-add:hover {
+            background: linear-gradient(45deg, #218838, #1e7e34);
+        }
+
+        .btn-clear {
+            background: linear-gradient(45deg, #dc3545, #c82333);
+            color: white;
+        }
+        .btn-clear:hover {
+            background: linear-gradient(45deg, #c82333, #a71d2a);
+        }
+
+        footer {
+            height: 10vh;
+            background-color: black;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1em;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        Fruit Cart
+    </header>
+
+    <main>
+        <p>Welcome to the Fruit Cart! 🍎🍌🍊</p>
+        <p>Here you can add content about fruits, shopping, or anything else.</p>
+    </main>
+
+    <div class="grid-container">
+        <div class="fruit-card">
+            <img src="fresh-apple.jpg" alt="apple">
+            <p>Apple - ₹50</p>
+            <input type="checkbox" class="fruits" value="Apple" data-price="50">
+        </div>
+
+        <div class="fruit-card">
+            <img src="fresh-banana.jpg" alt="banana">
+            <p>Banana - ₹20</p>
+            <input type="checkbox" class="fruits" value="Banana" data-price="20">
+        </div>
+
+        <div class="fruit-card">
+            <img src="oranges.jpg" alt="orange">
+            <p>Orange - ₹40</p>
+            <input type="checkbox" class="fruits" value="Orange" data-price="40">
+        </div>
+
+        <div class="fruit-card">
+            <img src="fresh-mango.jpg" alt="mango">
+            <p>Mango - ₹60</p>
+            <input type="checkbox" class="fruits" value="Mango" data-price="60">
+        </div>
+
+        <div class="fruit-card">
+            <img src="grapes.jpg" alt="grapes">
+            <p>Grapes - ₹35</p>
+            <input type="checkbox" class="fruits" value="Grapes" data-price="35">
+        </div>
+
+        <div class="fruit-card">
+            <img src="kiwi.jpg" alt="kiwi">
+            <p>Kiwi - ₹70</p>
+            <input type="checkbox" class="fruits" value="Kiwi" data-price="70">
+        </div>
+    </div>
+
+    <!-- Buttons -->
+    <div style="text-align:center;">
+        <button id="addcart" class="btn btn-add">➕ Add to Cart</button>
+        <button id="clearcart" class="btn btn-clear">🗑️ Clear Cart</button>
+    </div>
+
+    <p id="result"></p>
+    <p id="total"></p>
+
+    <script src="adcrt_script.js"></script>
+
+    <footer>
+        &copy; 2025 Fruit Cart — All rights reserved.
+    </footer>
+</body>
+</html>
